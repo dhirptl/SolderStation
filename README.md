@@ -44,11 +44,6 @@ Links, prices and the full screw list are in [BOM.md](BOM.md).
 
 *Estimated suction in front of the grille. Warm colors are strong pull and blue is weak.*
 
-### 5. Soldering Demo
-![Soldering demo](images/try_it_demo.png)
-
-*The iron goes from its own coil stand to the joint held by the arms, then back.*
-
 ## Design challenges and what I changed
 
 1. **Getting enough airflow from a small fan.** The first version used a 120 mm high static pressure fan. I switched to a 92 mm Sunon EE92251S3 I already had. Instead of shrinking the carbon pad to 92 mm, I kept the 130 mm pad and added a 45° funnel from the pad down to the fan. A bigger pad means slower air through the carbon and less pressure lost, so the estimate went from about 13 CFM with a 92 mm pad to about 18 to 20 CFM with the 130 mm pad. The 45° funnel also prints without supports.
