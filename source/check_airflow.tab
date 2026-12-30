@@ -1,0 +1,51 @@
+{
+  "title": "Check airflow",
+  "about": "How hard your Sunon 92 mm fan pulls fumes through the carbon pad",
+  "show": "model", "format": "4.163",
+  "headline": "{(flow / (0.75 * (10 * (gap)^2 + pad_area))) as speed} at the joint",
+  "note": "Estimate from Sunon's fan figures and a typical carbon pad. Fume pull should be at least 0.25 m/s.",
+  "look": [-0.55, -1, 0.45],
+  "faint": "rest",
+  "let": {
+    "qmax": "37.5 ft3/min",
+    "pmax": "24 Pa",
+    "rho": "1.15 kg/m3",
+    "pad_area": "pad.xsize * pad.zsize * cos(12 deg)",
+    "fan_area": "pi * shroud.fan_open^2 / 4 - pi * (38 mm)^2 / 4",
+    "pad_r": "pad_drop / 0.5 m/s",
+    "qa": "1.5 * rho / 2 / fan_area^2",
+    "qb": "pmax / qmax + pad_r / pad_area",
+    "flow": "(sqrt(qb^2 + 4 * qa * pmax) - qb) / (2 * qa)",
+    "face_v": "flow / pad_area",
+    "drop": "pad_r * face_v",
+    "cx": "0 mm", "cy": "30 mm", "cz": "120 mm",
+    "reach": "sqrt(max(0, flow / 0.75 / 0.25 m/s - pad_area) / 10)"
+  },
+  "rows": [
+    { "name": "Fan to joint", "slider": "gap", "range": ["2 cm", "20 cm"], "start": "5 cm", "step": "0.5 cm", "shownAs": "length" },
+    { "name": "Pad drag at 0.5 m/s", "slider": "pad_drop", "range": ["5 Pa", "25 Pa"], "start": "10 Pa", "step": "1 Pa", "shownAs": "fluidPressure", "note": "A thin carbon foam pad is usually 5 to 15 Pa at this speed. A dusty or thick pad is higher." },
+    { "name": "Pull at the joint", "value": "{(flow / (0.75 * (10 * (gap)^2 + pad_area))) as speed}", "parts": ["clip_a", "clip_c", "tip_a", "tip_c"], "color": "orange", "bar": "min(1, (flow / (0.75 * (10 * (gap)^2 + pad_area))) / 0.5 m/s)", "warn": "0.25 m/s - (flow / (0.75 * (10 * (gap)^2 + pad_area)))", "label": "Joint" },
+    { "name": "Strong enough out to", "value": "{reach as length}", "note": "Past this distance from the grille the pull drops under 0.25 m/s, and fumes drift past." },
+    { "name": "Air through the pad", "value": "{flow as flow}", "parts": ["pad"], "color": "green", "note": "Where the fan's pressure matches the pad's and the funnel's drag." },
+    { "name": "Fan alone, free air", "value": "{qmax as flow}", "parts": ["fan"], "color": "blue", "note": "Sunon's rating for this 92 mm fan at 12 V, with nothing in the way." },
+    { "name": "Speed through the pad", "value": "{face_v as speed}", "parts": ["pad"] },
+    { "name": "Pressure across the pad", "value": "{drop as fluidPressure}", "parts": ["pad"] }
+  ],
+  "maps": [{
+    "name": "Pull", "shownAs": "speed", "range": [0, "0.6 m/s"],
+    "value": "(flow / (0.75 * (10 * (sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2))^2 + pad_area)))",
+    "slice": [["-160 mm", "-170 mm", "109 mm"], ["160 mm", "14 mm", "109 mm"]]
+  }],
+  "flows": [{
+    "lines": 60,
+    "from": ["-140 mm + 280 mm * u", "-160 mm", "60 mm + 120 mm * v"],
+    "velocity": [
+      "-(flow / (0.75 * (10 * (sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2))^2 + pad_area))) * (x - cx) / sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2)",
+      "-(flow / (0.75 * (10 * (sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2))^2 + pad_area))) * (y - cy) / sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2)",
+      "-(flow / (0.75 * (10 * (sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2))^2 + pad_area))) * (z - cz) / sqrt((x - cx)^2 + (y - cy)^2 + (z - cz)^2)"
+    ],
+    "box": [["-170 mm", "-170 mm", "30 mm"], ["170 mm", "14 mm", "220 mm"]],
+    "color": "map"
+  }],
+  "marks": [{ "from": ["-2 mm", "-21 mm", "109 mm"], "to": ["-2 mm", "16 mm", "109 mm"], "text": "Joint to grille", "color": "orange" }]
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Front grille" {
+  material "PETG"
+  color "#f06a2a"
+  made by print(walls: 2, infill: 100)
+  or made by laser, material "Cast acrylic" (density: 1190 kg/m3)
+
+  use shroud = part("fan_shroud.part")
+  param vent = 8 mm in 5..10 mm "Vent size"
+  let cz = 95 mm
+
+  sketch plate_plan on xz(-34 mm) { outline = rect(shroud.size, shroud.size, center: [0, cz], corner: 12 mm) }
+  plate = extrude(plate_plan, 3 mm)
+  // Hex vents over the whole pad, so the fan pulls through all of the carbon
+  sketch vent_plan on plate.end { vents = repeat(ngon(6, across: vent), at: spread(rect(126 mm, 126 mm, center: [0, cz], corner: 10 mm), step: vent + 2 mm, margin: vent * 0.58, stagger: true)) }
+  vents = cut(vent_plan)
+  rim = chamfer(edges(plate.end, plate.sides), 1 mm)
+  screws = hole(plate.end, at: [[69.5 mm, cz], [-69.5 mm, cz], [0, cz + 69.5 mm], [0, cz - 69.5 mm]], d: 3.4 mm, countersink_d: 6.5 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, cz])
+}

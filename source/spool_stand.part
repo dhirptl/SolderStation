@@ -1,0 +1,26 @@
+partdown 3
+part "Solder spool stand" {
+  material "PETG"
+  color "#c9cdd2"
+  made by print(walls: 3, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param axle_d = 12 mm in 8..16 mm "Axle diameter"
+  // rough: most 100 g solder spools are under 34 mm wide
+  param gap = 34 mm in 20..44 mm "Room for the spool"
+  let cx = 80 mm
+  let cy = -2 mm
+  let axle_h = 38 mm
+
+  sketch foot_plan on xy { outline = rect(gap + 16 mm, 28 mm, center: [cx, cy], corner: 4 mm) }
+  foot = extrude(foot_plan, 4 mm)
+  // Open-topped slots, so the axle and spool just lift out
+  sketch cheek_plan on yz(cx - gap / 2 - 8 mm) { outline = rect(28 mm, axle_h + 8 mm, center: [cy, (axle_h + 8 mm) / 2], corner: 6 mm) - rect(axle_d + 0.6 mm, 20 mm, center: [cy, axle_h + 10 mm]) - circle(d: axle_d + 0.6 mm, center: [cy, axle_h]) }
+  left_cheek = extrude(cheek_plan, 8 mm)
+  sketch cheek_plan_r on yz(cx + gap / 2) { outline = rect(28 mm, axle_h + 8 mm, center: [cy, (axle_h + 8 mm) / 2], corner: 6 mm) - rect(axle_d + 0.6 mm, 20 mm, center: [cy, axle_h + 10 mm]) - circle(d: axle_d + 0.6 mm, center: [cy, axle_h]) }
+  right_cheek = extrude(cheek_plan_r, 8 mm)
+  pilots = hole(foot.start, at: [[cx - gap / 2 - 4 mm, cy - 4 mm, 0], [cx + gap / 2 + 4 mm, cy - 4 mm, 0]], d: 2.7 mm, depth: 16 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(foot.start, at: [cx, -cy])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Spool axle" {
+  material "PETG"
+  color "#f06a2a"
+  made by print(walls: 4, infill: 50)
+  or made by turn, material "6061-T6"
+  use stand = part("spool_stand.part")
+  let cy = -2 mm
+  let axle_h = 38 mm
+  let x0 = 80 mm - stand.gap / 2 - 12 mm
+  let x1 = 80 mm + stand.gap / 2 + 12 mm
+  sketch rod_plan on yz(x0) { rod = circle(d: stand.axle_d, center: [cy, axle_h]) }
+  rod = extrude(rod_plan, x1 - x0)
+  sketch head_plan on yz(x0) { head = circle(d: stand.axle_d + 6 mm, center: [cy, axle_h]) }
+  head = extrude(head_plan, 3 mm)
+  sketch head_plan_r on yz(x1 - 3 mm) { head = circle(d: stand.axle_d + 6 mm, center: [cy, axle_h]) }
+  head_r = extrude(head_plan_r, 3 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [x0, cy, axle_h], z: [-1, 0, 0], x: [0, 1, 0])
+}

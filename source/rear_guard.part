@@ -1,0 +1,24 @@
+partdown 3
+part "Rear fan guard" {
+  material "PETG"
+  color "#24555c"
+  made by print(walls: 2, infill: 100)
+  or made by laser, material "Cast acrylic" (density: 1190 kg/m3)
+
+  use shroud = part("fan_shroud.part")
+  // why: 7 mm openings keep fingers out of the spinning blades
+  param vent = 7 mm in 5..8 mm "Vent size"
+  let cz = 95 mm
+
+  sketch plate_plan on xz(-93 mm) { outline = rect(shroud.size, shroud.size, center: [0, cz], corner: 12 mm) }
+  plate = extrude(plate_plan, 3 mm)
+  sketch vent_plan on plate.start { vents = repeat(ngon(6, across: vent), at: spread(circle(d: 88 mm, center: [0, cz]), step: vent + 2 mm, margin: vent * 0.58, stagger: true)) - circle(d: 30 mm, center: [0, cz]) }
+  vents = cut(vent_plan)
+  rim = chamfer(edges(plate.start, plate.sides), 1 mm)
+  // M3 x 30 screws go through these and the fan's corner holes, with a nut behind each
+  fan_screws = hole(plate.start, at: grid(center: [0, cz], count: [2, 2], step: [82.5 mm, 82.5 mm]), d: 3.4 mm)
+  shroud_screws = hole(plate.start, at: [[66.75 mm, cz - 30 mm], [66.75 mm, cz + 30 mm], [-66.75 mm, cz - 30 mm], [-66.75 mm, cz + 30 mm]], d: 3.4 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.start, at: [0, cz])
+}

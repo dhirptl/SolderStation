@@ -1,0 +1,26 @@
+partdown 3
+part "Clip tip" {
+  material "PETG"
+  color "#f06a2a"
+  made by print(walls: 4, infill: 100)
+  or made by turn, material "6061-T6"
+
+  // rough: measure the outside of the hose's round nozzle with calipers, or print the fit gauge
+  param nozzle_d = 6.5 mm in 4..10 mm "Nozzle diameter"
+  // rough: slot for the crimped tail of a small alligator clip, fixed with a drop of hot glue
+  param tail_w = 6.8 mm in 4..9 mm "Clip tail width"
+  param tail_t = 2.8 mm in 1.5..4 mm "Clip tail thickness"
+  param length = 26 mm in 20..40 mm "Length"
+
+  sketch body_plan on xy { outline = circle(d: 13 mm) }
+  body = extrude(body_plan, length)
+  bed_edge = chamfer(edges(body.start, body.sides), 0.6 mm)
+  nose = chamfer(edges(body.end, body.sides), 2 mm)
+  socket = hole(body.start, at: [0, 0], d: nozzle_d + 0.3 mm, depth: 14 mm)
+  sketch slot_plan on body.end { tail = rect(tail_w, tail_t) }
+  tail_slot = cut(slot_plan, depth: 10 mm)
+
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, length - 9.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

@@ -1,0 +1,39 @@
+partdown 3
+part "Fit gauge" {
+  material "PETG"
+  color "#f06a2a"
+  made by print(walls: 3, infill: 50)
+
+  // Print this first: snap a hose segment onto each ball and push the round nozzle into each bore.
+  // Set the hose post's ball size and the clip tip's nozzle size to the one that fits best.
+  let gx = 150 mm
+  let nd = 3.5 mm
+
+  sketch bar_plan on xy { outline = rect(22 mm, 150 mm, center: [gx, 0], corner: 4 mm) }
+  bar = extrude(bar_plan, 5 mm)
+  bed_edge = chamfer(edges(bar.start, bar.sides), 0.6 mm)
+
+  // Five balls, 10 to 12 mm, for the hose end that snaps on
+  sketch ball1_plan on xz(-6 mm) { half = path([gx, 4 mm], line([gx + nd, 4 mm]), line([gx + nd, 7 mm]), arc([gx, 7 mm + sqrt(5.0 mm * 5.0 mm - nd * nd) + 5.0 mm], center: [gx, 7 mm + sqrt(5.0 mm * 5.0 mm - nd * nd)], way: ccw)) }
+  ball1 = revolve(ball1_plan, axis: y, at: gx)
+  sketch ball2_plan on xz(-20 mm) { half = path([gx, 4 mm], line([gx + nd, 4 mm]), line([gx + nd, 7 mm]), arc([gx, 7 mm + sqrt(5.25 mm * 5.25 mm - nd * nd) + 5.25 mm], center: [gx, 7 mm + sqrt(5.25 mm * 5.25 mm - nd * nd)], way: ccw)) }
+  ball2 = revolve(ball2_plan, axis: y, at: gx)
+  sketch ball3_plan on xz(-34 mm) { half = path([gx, 4 mm], line([gx + nd, 4 mm]), line([gx + nd, 7 mm]), arc([gx, 7 mm + sqrt(5.5 mm * 5.5 mm - nd * nd) + 5.5 mm], center: [gx, 7 mm + sqrt(5.5 mm * 5.5 mm - nd * nd)], way: ccw)) }
+  ball3 = revolve(ball3_plan, axis: y, at: gx)
+  sketch ball4_plan on xz(-48 mm) { half = path([gx, 4 mm], line([gx + nd, 4 mm]), line([gx + nd, 7 mm]), arc([gx, 7 mm + sqrt(5.75 mm * 5.75 mm - nd * nd) + 5.75 mm], center: [gx, 7 mm + sqrt(5.75 mm * 5.75 mm - nd * nd)], way: ccw)) }
+  ball4 = revolve(ball4_plan, axis: y, at: gx)
+  sketch ball5_plan on xz(-62 mm) { half = path([gx, 4 mm], line([gx + nd, 4 mm]), line([gx + nd, 7 mm]), arc([gx, 7 mm + sqrt(6.0 mm * 6.0 mm - nd * nd) + 6.0 mm], center: [gx, 7 mm + sqrt(6.0 mm * 6.0 mm - nd * nd)], way: ccw)) }
+  ball5 = revolve(ball5_plan, axis: y, at: gx)
+  // Three bores for the round nozzle; each label is the nozzle size it fits
+  sketch boss_plan on bar.end { bosses = repeat(circle(d: 13 mm), at: [[gx, -16 mm], [gx, -32 mm], [gx, -48 mm]]) }
+  bosses = extrude(boss_plan, 12 mm)
+  bore1 = hole(bosses.end, at: [[gx, -16 mm, 17 mm]], d: 6.3 mm, depth: 13 mm)
+  bore2 = hole(bosses.end, at: [[gx, -32 mm, 17 mm]], d: 6.8 mm, depth: 13 mm)
+  bore3 = hole(bosses.end, at: [[gx, -48 mm, 17 mm]], d: 7.3 mm, depth: 13 mm)
+  // Sizes engraved beside each one
+  sketch label_plan on bar.end { labels = move(turn(text("10.0", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, 6 mm]) + move(turn(text("10.5", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, 20 mm]) + move(turn(text("11.0", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, 34 mm]) + move(turn(text("11.5", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, 48 mm]) + move(turn(text("12.0", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, 62 mm]) + move(turn(text("6.0", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, -16 mm]) + move(turn(text("6.5", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, -32 mm]) + move(turn(text("7.0", height: 3 mm, font: sans, at: [0, 0], align: center), 90 deg), by: [gx + 8.5 mm, -48 mm]) }
+  labels = cut(label_plan, depth: 0.6 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [gx, 0])
+}

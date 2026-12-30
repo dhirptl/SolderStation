@@ -1,0 +1,19 @@
+partdown 3
+part "Bottom lid" {
+  material "PETG"
+  color "#c9cdd2"
+  made by print(walls: 2, infill: 30)
+  or made by laser, material "Birch plywood" (density: 680 kg/m3)
+  use base = part("base.part")
+  param gap = 0.25 mm in 0.1..0.5 mm "Gap to the base walls"
+
+  sketch lid_plan on xy { outline = rect(base.width - 2 * base.wall - 2 * gap, base.depth - 2 * base.wall - 2 * gap, corner: base.corner_r - base.wall - gap) }
+  lid = extrude(lid_plan, base.lid_t)
+  screws = hole(lid.start, at: [[-100 mm, -68 mm, 0], [100 mm, -68 mm, 0], [-100 mm, 68 mm, 0], [100 mm, 68 mm, 0], [-36 mm, 0, 0], [36 mm, 0, 0]], d: 3.4 mm, countersink_d: 6.5 mm)
+  // Shallow pockets for four stick-on rubber feet
+  sketch feet_plan on lid.start { feet = repeat(circle(d: 13 mm), at: [[85 mm, 55 mm], [-85 mm, 55 mm], [85 mm, -55 mm], [-85 mm, -55 mm]]) }
+  feet = cut(feet_plan, depth: 1 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(lid.start, at: [0, 0])
+}

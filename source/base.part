@@ -1,0 +1,71 @@
+partdown 3
+part "Weighted base" {
+  material "PETG"
+  color "#c9cdd2"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+  or made by cnc_router, material "Birch plywood" (density: 680 kg/m3)
+
+  use post = part("hose_post.part")
+
+  param width = 220 mm in 190..230 mm "Width"
+  param depth = 160 mm in 140..230 mm "Depth"
+  param height = 30 mm in 24..40 mm "Height"
+  param wall = 3 mm in 2..5 mm "Side wall"
+  param skin = 4 mm in 3..6 mm "Top thickness"
+  param lid_t = 3 mm in 2..4 mm "Bottom lid thickness"
+  param corner_r = 22 mm in 12..30 mm "Corner radius"
+  // why: a side clip has to come in nearly level, so its post sits about 8 cm out from the edge it grips
+  let post_at = [[-90 mm, 15 mm], [-40 mm, -62 mm], [85 mm, -60 mm], [25 mm, -68 mm]]
+  let tower_screws = [[84.5 mm, 42.5 mm], [101.5 mm, 42.5 mm]]
+  let spool_screws = [[59 mm, -6 mm], [101 mm, -6 mm]]
+  let lid_screws = [[-100 mm, -68 mm], [100 mm, -68 mm], [-100 mm, 68 mm], [100 mm, 68 mm], [-36 mm, 0], [36 mm, 0]]
+
+  sketch plan on xy { outline = rect(width, depth, corner: corner_r) }
+  block = extrude(plan, height)
+  // why: the top prints face down on the bed, so its edge is chamfered, not rounded
+  top_edge = chamfer(edges(block.top, block.sides), 2 mm)
+  foot_edge = fillet(edges(block.bottom, block.sides), 2 mm)
+
+  // The hollow you fill with dry sand or steel shot, so the arms can't tip it
+  sketch cavity_plan on xy(height - skin) { pocket = rect(width - 2 * wall, depth - 2 * wall, corner: corner_r - wall) }
+  cavity = cut(cavity_plan, depth: height)
+
+  // Ribs stiffen the top, split the ballast into cells and carry the lid screws
+  sketch rib_plan on xy(lid_t) {
+    long_ribs = rect(2.4 mm, depth - 2 * wall + 1 mm, center: [-36 mm, 0]) + rect(2.4 mm, depth - 2 * wall + 1 mm, center: [36 mm, 0])
+    cross_rib = rect(width - 2 * wall + 1 mm, 2.4 mm)
+    lid_bosses = repeat(circle(d: 9 mm), at: lid_screws)
+  }
+  ribs = extrude(rib_plan, height - skin - lid_t + 0.5 mm)
+
+  // Deep bosses under each hose post, so a post can't rock loose
+  sketch post_boss_plan on xy(height - skin - 12 mm) { bosses = repeat(circle(d: 20 mm), at: post_at) }
+  post_bosses = extrude(post_boss_plan, 12.5 mm)
+
+  // Bosses for the screws that hold the tower and spool stand from below
+  sketch screw_boss_plan on xy(height - skin - 6 mm) {
+    tower_bosses = repeat(circle(d: 13 mm), at: tower_screws)
+    spool_bosses = repeat(circle(d: 13 mm), at: spool_screws)
+  }
+  screw_bosses = extrude(screw_boss_plan, 6.5 mm)
+
+  // Sockets for the four hose posts; an M3 screw from below holds each one
+  post_sockets = hole(block.top, at: post_at, d: post.spigot_d + 0.3 mm, depth: post.spigot_len + 0.5 mm)
+  post_screws = hole(block.top, at: post_at, d: 3.4 mm, depth: 17 mm)
+  tower_holes = hole(block.top, at: tower_screws, d: 3.4 mm, depth: skin + 7 mm)
+  spool_holes = hole(block.top, at: spool_screws, d: 3.4 mm, depth: skin + 7 mm)
+
+  // M3 screws hold the bottom lid on after the ballast goes in
+  frame lid_face = place(origin: [0, 0, lid_t], z: [0, 0, -1], x: [1, 0, 0])
+  lid_pilots = hole(lid_face, at: lid_screws, d: 2.7 mm, depth: 10 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame post_seats = axis(post_sockets, at: block.top)
+  frame arm_a = place(origin: [post_at[0][0], post_at[0][1], height + post.ball_c], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_b = place(origin: [post_at[1][0], post_at[1][1], height + post.ball_c], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_c = place(origin: [post_at[2][0], post_at[2][1], height + post.ball_c], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_d = place(origin: [post_at[3][0], post_at[3][1], height + post.ball_c], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.top, at: [0, 0])
+}

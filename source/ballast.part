@@ -1,0 +1,14 @@
+partdown 3
+part "Sand ballast" {
+  bought
+  designation "Dry play sand or steel shot, about 0.7 L, poured into the base's cells"
+  material "Dry sand" (density: 1600 kg/m3)
+  // rough: drawn as a thin layer so it misses the bosses; the mass is the full fill
+  mass 1.1 kg
+  color "#cdb891"
+  use base = part("base.part")
+  sketch fill_plan on xy(base.lid_t + 0.1 mm) { fill = rect(base.width - 2 * base.wall - 1 mm, base.depth - 2 * base.wall - 1 mm, corner: base.corner_r - base.wall - 0.5 mm) }
+  fill = extrude(fill_plan, 8.5 mm)
+  around_ribs = cut(import: "base.part", gap: 0.2 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

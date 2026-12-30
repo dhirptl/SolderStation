@@ -1,0 +1,11 @@
+partdown 3
+part "Alligator clip" {
+  bought
+  designation "Small steel alligator clip, about 45 mm"
+  material "1018 steel"
+  color "#9aa0a6"
+  // rough: a generic clip; jaws drawn slightly open
+  sketch side_plan on yz { jaws = polygon([[-1.2 mm, 0], [1.2 mm, 0], [1.2 mm, 10 mm], [4 mm, 13 mm], [5 mm, 36 mm], [1.5 mm, 48 mm], [0.6 mm, 48 mm], [0.6 mm, 26 mm], [-0.6 mm, 26 mm], [-0.6 mm, 48 mm], [-1.5 mm, 48 mm], [-4 mm, 36 mm], [-4 mm, 13 mm], [-1.2 mm, 10 mm]]) }
+  clip = extrude(side_plan, 6.4 mm, both: true)
+  frame tail = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

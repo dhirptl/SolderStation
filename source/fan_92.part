@@ -1,0 +1,21 @@
+partdown 3
+part "92 mm case fan" {
+  bought
+  designation "Sunon EE92251S3-D020-C99 92 x 92 x 25 mm 12 V fan (yours)"
+  material "PBT" (density: 1310 kg/m3)
+  mass 85 g
+  color "#1f2226"
+  let cz = 95 mm
+
+  sketch ring_plan on xz(-90 mm) { outline = rect(92 mm, 92 mm, center: [0, cz], corner: 4 mm) - circle(d: 88 mm, center: [0, cz]) }
+  ring = extrude(ring_plan, 25.5 mm)
+  corner_holes = hole(ring.start, at: grid(center: [0, cz], count: [2, 2], step: [82.5 mm, 82.5 mm]), d: 4.3 mm)
+  sketch strut_plan on xz(-90 mm) { struts = move(spin(rect(42 mm, 3 mm, center: [23 mm, 0]), count: 4, step: 90 deg), by: [0, cz]) }
+  struts = extrude(strut_plan, 2 mm)
+  sketch hub_plan on xz(-88 mm) { hub = circle(d: 36 mm, center: [0, cz]) }
+  hub = extrude(hub_plan, 22 mm)
+  sketch blade_plan on xz(-85 mm) { blades = move(spin(polygon([[14 mm, -6 mm], [42 mm, -14 mm], [43 mm, 5 mm], [14 mm, 6 mm]], corner: 3 mm), count: 7), by: [0, cz]) }
+  blades = extrude(blade_plan, 15 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

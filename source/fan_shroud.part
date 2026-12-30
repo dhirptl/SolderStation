@@ -1,0 +1,55 @@
+partdown 3
+part "Fan shroud" {
+  material "PETG"
+  color "#24555c"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param size = 146 mm in 140..160 mm "Outside size"
+  param pad_open = 132 mm in 125..140 mm "Carbon pad opening"
+  param pad_depth = 11 mm in 6..20 mm "Carbon pad depth"
+  param fan_open = 93 mm in 92.5..94 mm "Fan opening"
+  param fan_depth = 25.5 mm in 25..27 mm "Fan depth"
+
+  let cz = 95 mm
+  let back_y = 90 mm
+  let pivot_y = 55 mm
+  let step_y = back_y - fan_depth
+
+  // A square tube: 130 mm carbon pad at the front, your 92 mm fan at the back
+  sketch outer_plan on xz(-back_y) { outline = rect(size, size, center: [0, cz], corner: 12 mm) }
+  body = extrude(outer_plan, back_y - 34 mm)
+  front_rim = chamfer(edges(body.end, body.sides), 1.5 mm)
+  back_rim = chamfer(edges(body.start, body.sides), 1 mm)
+
+  // The 130 mm carbon pad drops into the front, behind the grille
+  sketch pad_plan on body.end { opening = rect(pad_open, pad_open, center: [0, cz], corner: 3 mm) }
+  pad_pocket = cut(pad_plan, depth: pad_depth + 0.2 mm)
+  // why: a 45 degree funnel from the big pad down to the 92 mm fan prints front face down with no supports, and the big pad lets more air through than a 92 mm one would
+  sketch step_low on xz(-(34 mm + pad_depth)) { outline = rect(pad_open, pad_open, center: [0, cz], corner: 3 mm) }
+  sketch step_high on xz(-step_y) { outline = rect(fan_open, fan_open, center: [0, cz], corner: 2 mm) }
+  step = cut(loft: [step_low, step_high])
+  // The fan slides in from the back; it is screwed to the rear guard, not to this part
+  sketch fan_plan on body.start { opening = rect(fan_open, fan_open, center: [0, cz], corner: 2 mm) }
+  fan_pocket = cut(fan_plan, depth: fan_depth + 0.2 mm)
+
+  // The tilt hinge: a boss on the right side, with an M3 nut dropped in from the back; its corners stop it turning
+  sketch boss_plan on body.right { boss = circle(d: 26 mm, center: [pivot_y, cz]) }
+  boss = extrude(boss_plan, 4 mm)
+  boss_rim = chamfer(edges(boss.end, boss.sides), 1 mm)
+  frame pivot_drill = place(origin: [size / 2 + 4 mm, pivot_y, cz], z: [1, 0, 0], x: [0, 1, 0])
+  pivot_hole = hole(pivot_drill, at: [0, 0], d: 3.4 mm, depth: 17.5 mm)
+  sketch nut_plan on body.start { nut = rect(2.8 mm, 6 mm, center: [-67 mm, cz]) }
+  nut_slot = cut(nut_plan, depth: back_y - pivot_y + 4.8 mm)
+
+  // M3 screws: four hold the rear guard, four hold the front grille
+  guard_screws = hole(body.start, at: [[66.75 mm, cz - 30 mm], [66.75 mm, cz + 30 mm], [-66.75 mm, cz - 30 mm], [-66.75 mm, cz + 30 mm]], d: 2.7 mm, depth: 12 mm)
+  grille_screws = hole(body.end, at: [[69.5 mm, cz], [-69.5 mm, cz], [0, cz + 69.5 mm], [0, cz - 69.5 mm]], d: 2.7 mm, depth: 10 mm)
+  // A notch at the back for the fan wire, which the guard closes into a hole
+  sketch wire_plan on body.start { notch = rect(29 mm, 6 mm, center: [-59.4 mm, cz - 14 mm]) }
+  wire_notch = cut(wire_plan, depth: 3 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [size / 2 + 4.5 mm, pivot_y, cz], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(body.end, at: [0, cz])
+}

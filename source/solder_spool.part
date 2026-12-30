@@ -1,0 +1,20 @@
+partdown 3
+part "Solder spool" {
+  bought
+  designation "100 g solder spool (yours)"
+  material "ABS"
+  mass 110 g
+  color "#c23b2e"
+  let cy = -2 mm
+  let h = 38 mm
+  sketch flange_plan on yz(64 mm) { flange = circle(d: 60 mm, center: [cy, h]) - circle(d: 18 mm, center: [cy, h]) }
+  left_flange = extrude(flange_plan, 2 mm)
+  sketch hub_plan on yz(66 mm) { hub = circle(d: 26 mm, center: [cy, h]) - circle(d: 18 mm, center: [cy, h]) }
+  hub = extrude(hub_plan, 28 mm)
+  sketch flange_plan_r on yz(94 mm) { flange = circle(d: 60 mm, center: [cy, h]) - circle(d: 18 mm, center: [cy, h]) }
+  right_flange = extrude(flange_plan_r, 2 mm)
+  sketch coil_plan on yz(66.5 mm) { coil = circle(d: 48 mm, center: [cy, h]) - circle(d: 25 mm, center: [cy, h]) }
+  coil = extrude(coil_plan, 27 mm)
+  color coil "#b8bcc2"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

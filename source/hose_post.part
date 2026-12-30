@@ -1,0 +1,35 @@
+partdown 3
+part "Hose post" {
+  material "PETG"
+  color "#f06a2a"
+  made by print(walls: 4, infill: 60)
+  or made by machine, material "6061-T6"
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: 1/4 inch coolant hose balls are about 11 mm. Measure one segment's ball with calipers, or print the fit gauge first
+  param ball_d = 11 mm in 9..14 mm "Ball diameter (match your hose)"
+  param neck_d = 7 mm in 5..9 mm "Neck diameter"
+  param body_d = 18 mm in 14..24 mm "Post diameter"
+  param body_h = 18 mm in 8..40 mm "Post height"
+  param spigot_d = 12 mm in 8..14 mm "Spigot diameter"
+  param spigot_len = 12 mm in 8..16 mm "Spigot length"
+
+  let r = ball_d / 2
+  let cone_top = body_h + (body_d - neck_d) / 2
+  let ball_low = cone_top + 2 mm
+  let ball_c = ball_low + sqrt(r * r - neck_d * neck_d / 4)
+
+  // One revolved profile: spigot, post, 45 degree cone, neck and the ball the hose snaps onto
+  sketch profile on xz {
+    half = path([0, -spigot_len], line([spigot_d / 2 - 0.6 mm, -spigot_len]), line([spigot_d / 2, -spigot_len + 0.6 mm]), line([spigot_d / 2, 0]), line([body_d / 2, 0]), line([body_d / 2, body_h]), line([neck_d / 2, cone_top]), line([neck_d / 2, ball_low]), arc([0, ball_c + r], center: [0, ball_c], way: ccw))
+  }
+  post = revolve(profile, axis: y)
+
+  // An M3 screw comes up through the base and cuts its own thread in this hole
+  frame underside = place(origin: [0, 0, -spigot_len], z: [0, 0, -1])
+  screw_pilot = hole(underside, at: [0, 0], d: 2.7 mm, depth: 12 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ball = place(origin: [0, 0, ball_c], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -spigot_len], z: [0, 0, -1], x: [1, 0, 0])
+}

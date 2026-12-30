@@ -1,0 +1,29 @@
+partdown 3
+part "Coolant hose arm" {
+  bought
+  designation "1/4 inch segmented coolant hose with round nozzle"
+  material "Acetal" (density: 1410 kg/m3)
+  color "#2f3640"
+  // rough: the hose bends anywhere; this is one pose, set by two middle points and the end point
+  param rz = 60 mm
+  param nx = 0 mm
+  param ny = -20 mm
+  param nz = 70 mm
+  param mx = 0 mm
+  param my = -40 mm
+  param mz = 90 mm
+  param ex = 20 mm
+  param ey = -50 mm
+  param ez = 70 mm
+
+  let len = sqrt((ex - mx) * (ex - mx) + (ey - my) * (ey - my) + (ez - mz) * (ez - mz))
+  let ux = (ex - mx) / len
+  let uy = (ey - my) / len
+  let uz = (ez - mz) / len
+
+  arm = tube(along: [[0, 0, 6 mm], [0, 0, rz], [nx, ny, nz], [mx, my, mz], [ex, ey, ez]], d: 10.5 mm, bend: 9 mm)
+  nozzle = tube(along: [[ex, ey, ez], [ex + 15.5 mm * ux, ey + 15.5 mm * uy, ez + 15.5 mm * uz]], d: 6.5 mm)
+
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [ex + 2 mm * ux, ey + 2 mm * uy, ez + 2 mm * uz], z: [ux, uy, uz])
+}

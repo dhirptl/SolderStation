@@ -1,0 +1,20 @@
+partdown 3
+part "Tilt knob" {
+  material "PETG"
+  color "#f06a2a"
+  made by print(walls: 4, infill: 50)
+  or made by machine, material "6061-T6"
+
+  let pivot = [55 mm, 95 mm]
+  // A five-lobed knob you can grip with wet or flux-sticky fingers
+  sketch knob_plan on yz(91 mm) { grip = round(move(circle(d: 24 mm) + spin(circle(d: 11 mm, center: [13 mm, 0]), count: 5), by: pivot), 2 mm) }
+  knob = extrude(knob_plan, 14 mm)
+  soft = fillet(edges(knob.end, knob.sides), 2.5 mm)
+  bore = hole(knob.start, at: [[91 mm, pivot[0], pivot[1]]], d: 3.4 mm)
+  // why: an M3 socket head presses and glues in 11 mm deep, so an M3 x 30 screw reaches the nut in the housing
+  sketch head_plan on knob.end { head = move(circle(d: 5.4 mm), by: pivot) }
+  head_pocket = cut(head_plan, depth: 11 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(knob.start, at: pivot)
+}

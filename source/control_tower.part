@@ -1,0 +1,48 @@
+partdown 3
+part "Control tower" {
+  material "PETG"
+  color "#24555c"
+  made by print(walls: 3, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  // rough: hole sizes for a KCD1 mini rocker switch, a 5.5 x 2.1 mm DC panel jack and a 5 mm LED from your Arduino kit, since the 2-pin rocker has no light; check yours with calipers
+  param switch_w = 13 mm in 10..16 mm "Switch cutout width"
+  param switch_h = 19.5 mm in 15..23 mm "Switch cutout height"
+  param jack_d = 11 mm in 7..13 mm "DC jack hole"
+  param knob_d = 7.2 mm in 6..10 mm "Speed knob hole"
+  param led_d = 5.2 mm in 3..6 mm "LED hole"
+
+  let pivot = [55 mm, 95 mm]
+
+  // A hollow box for the switch, speed control and power jack
+  sketch side_plan on xz(-66 mm) { outline = polygon([[78 mm, 0], [108 mm, 0], [108 mm, 60 mm], [96 mm, 72 mm], [78 mm, 72 mm]], corner: [0, 0, 4 mm, 4 mm, 0]) }
+  box = extrude(side_plan, 30 mm)
+  // The cheek that carries the fan housing's tilt hinge
+  sketch cheek_plan on yz(78 mm) { outline = rect(34 mm, pivot[1], center: [pivot[0], pivot[1] / 2]) + circle(d: 34 mm, center: pivot) }
+  cheek = extrude(cheek_plan, 12 mm)
+  cheek_edge = fillet(edges(cheek.end, cheek.sides), 2 mm)
+
+  sketch pocket_plan on xy(58 mm) { room = rect(25 mm, 25 mm, center: [93 mm, 51 mm], corner: 2 mm) }
+  pocket = cut(pocket_plan, depth: 59 mm)
+  // Two pillars take the M3 screws that come up through the base
+  sketch pillar_plan on xy { pillars = circle(d: 9 mm, center: [84.5 mm, 42.5 mm]) + circle(d: 9 mm, center: [101.5 mm, 42.5 mm]) }
+  pillars = extrude(pillar_plan, 14 mm)
+  pilots = hole(pillars.start, at: [[84.5 mm, 42.5 mm, 0], [101.5 mm, 42.5 mm, 0]], d: 2.7 mm, depth: 13 mm)
+
+  // Front: speed knob, power switch and a pilot light
+  knob_hole = hole(box.front, at: [[93 mm, 36 mm, 52 mm]], d: knob_d)
+  sketch switch_plan on box.front { switch = rect(switch_w, switch_h, center: [93 mm, 28 mm]) }
+  switch_cut = cut(switch_plan)
+  led_hole = hole(box.front, at: [[93 mm, 36 mm, 10 mm]], d: led_d)
+  // Back: 12 V in from the bench supply
+  jack_hole = hole(box.back, at: [[99 mm, 66 mm, 16 mm]], d: jack_d)
+  // Side: the fan wire goes out here to the housing
+  wire_hole = hole(cheek.start, at: [[78 mm, 51 mm, 52 mm]], d: 7 mm, depth: 3 mm)
+
+  frame pivot_drill = place(origin: [90 mm, pivot[0], pivot[1]], z: [1, 0, 0], x: [0, 1, 0])
+  pivot_hole = hole(pivot_drill, at: [0, 0], d: 3.4 mm, depth: 12.5 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge = place(origin: [77.5 mm, pivot[0], pivot[1]], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [93 mm, 51 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
