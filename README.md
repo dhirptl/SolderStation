@@ -1,21 +1,53 @@
-# SolderStation
+# DP's SolderStation
+![Render](images/station_iso.png)
 
-A 3D-printed soldering station built around a fume extractor and four helping hands. It reuses a 92 mm Sunon fan pulled from an old Dell PC, sits on a sand-weighted base so the arms can't tip it, and uses only M3 hardware.
+A 3D-printed soldering station with a fume extractor and four helping hands, built around a 92 mm Sunon fan reused from an old Dell PC. A sand-weighted base keeps the arms from tipping it, and every screw is M3. Designed with Claude 3D Builds (parametric CAD in Partdown) for printing in PETG on an AnkerMake M5.
 
-![Overview of the station](images/overview.png)
+**Status:** designed and checked in CAD, not printed or built yet. The numbers here are design estimates, not measurements.
 
-**Status:** designed and checked in CAD, not printed or built yet. The numbers below are design estimates, not measurements.
+## Bill of Materials (BOM)
+* 1x Sunon EE92251S3 92 × 92 × 25 mm 12 V fan (reused from a Dell PC)
+* 1x Activated carbon pad, 130 × 130 × 10 mm
+* 4x 1/4" coolant hose arms with round nozzles
+* 4x Small alligator clips
+* 1x KCD1 rocker switch, 15 × 21 mm
+* 1x 1.8–12 V PWM fan speed controller
+* 1x 5.5 × 2.1 mm DC panel jack
+* 1x Inline fuse holder with a 1 A fuse
+* 1x 5 mm LED and 1 kΩ resistor
+* 27x M3 screws and 5x M3 nuts
+* 4x Stick-on rubber feet
+* About 0.7 L of dry sand for ballast
+* About 0.8 kg of PETG for the 3D printed parts
 
-## What it does
+Links, prices and the full screw list are in [BOM.md](BOM.md).
 
-- **Fume extractor:** the 92 mm fan pulls air through a 130 × 130 mm activated carbon pad behind a hex grille. The housing tilts 0 to 20° face-down on a knob-locked hinge.
-- **Four helping hands:** 1/4" coolant-hose arms snap onto printed ball posts. Two grip the board from the sides and two come over the top to hold a wire or part.
-- **Weighted base:** a 220 × 160 × 30 mm hollow base filled with about 0.7 L of dry sand in ribbed cells keeps the arms from tipping it.
-- **Control tower:** power switch, fan speed knob, pilot LED and a 12 V DC jack.
-- **Solder spool stand:** holds a 100 g spool on a printed axle.
-- My ProPoint iron stays in its own coil stand beside the station, so its hot shaft stays guarded.
+## Project Gallery
 
-![Try it demo: iron goes from its stand to the joint and back](images/try_it_demo.png)
+### 1. The Station
+![Station from the back](images/station_back.png)
+
+*The tilting fume extractor housing, with the 92 mm fan behind the rear guard and the control tower and knob-locked tilt hinge on the right.*
+
+### 2. The Helping Hands
+![Front view](images/helping_hands_front.png)
+
+*Two side arms grip the board's edges about 5 cm in front of the grille. Two front arms come over the top to hold a wire or part.*
+
+### 3. The Layout
+![Top view](images/layout_top.png)
+
+*The base from above: side posts about 8 cm from the edges they grip, front posts at the front edge, and the solder spool stand on the right.*
+
+### 4. The Airflow Check
+![Airflow check](images/airflow_check.png)
+
+*Estimated suction in front of the grille. Warm colors are strong pull and blue is weak.*
+
+### 5. Soldering Demo
+![Soldering demo](images/try_it_demo.png)
+
+*The iron goes from its own coil stand to the joint held by the arms, then back.*
 
 ## Design challenges and what I changed
 
@@ -30,8 +62,6 @@ A 3D-printed soldering station built around a fume extractor and four helping ha
 ## Analysis
 
 ### Airflow (estimate)
-
-![Airflow check](images/airflow_check.png)
 
 | | Value |
 |---|---|
@@ -76,10 +106,6 @@ All parts are PETG, printed on a 235 × 235 mm bed with no supports. About 800 g
 
 The `stl/` folder has one STL per part. `stl/plates/` has the same parts laid out as five ready-to-slice 3MF plates.
 
-## Bill of materials
-
-See [BOM.md](BOM.md) for links, prices and quantities.
-
 ## Wiring
 
 12 V DC jack (+) → 1 A inline fuse → rocker switch → PWM speed controller → fan red wire. The pilot LED runs from the switched 12 V through a 1 kΩ resistor (about 10 mA). All grounds are common. The fan's yellow wire only reports speed, so it is taped off.
@@ -107,11 +133,6 @@ BOM.md     bill of materials
 ```
 
 The files in `source/` are Partdown, a plain-text parametric CAD format. Each `.part` file is one part with its sizes as named parameters and a comment above each feature saying why it's there. `main.asm` puts them together, and the `.tab` files hold the demo and the airflow check.
-
-## Tools
-
-- CAD and analysis: Claude 3D Builds (Partdown)
-- Printer: AnkerMake M5, PETG
 
 ## Safety
 
