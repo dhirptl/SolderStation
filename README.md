@@ -74,10 +74,44 @@ How I got these numbers:
 - The operating point is where the fan curve meets the system losses, and capture speed in front of the opening uses the Dalla Valle formula for a flanged hood.
 - These figures could be off by about 30%. The real test is an incense stick 5 cm in front of the grille.
 
+### Stress test (simulation, not a physical test)
+
+This is a finite-element simulation in the CAD tool plus hand calculations to check it. Nothing has been printed and loaded yet, so treat every number as an estimate. I aimed for a safety factor of 2 on every test, and picked that before running them.
+
+| Test | Load | Safety factor | Result |
+|---|---|---|---|
+| Hose post, arm weight | 0.37 N arm and clip, for 10 years | 4.5 | Passes |
+| Hose post, arm knocked | 10 N sideways plus 0.5 N·m from the arm, brief | 0.87 | Too weak |
+| Tilt hinge, housing weight | 4.8 N housing, for 10 years | 1.6 | Below target |
+| Tilt hinge, hand on housing | weight plus a 20 N push on the far corner, brief | 0.57 | Too weak |
+
+Where the loads come from:
+- **Housing weight:** shroud, fan, grille, guard and carbon pad, about 490 g. Its centre of mass sits about 84 mm out from the hinge cheek, because the housing hangs off one friction hinge on the control tower.
+- **Hand push:** 20 N (about 2 kg) pressed straight down on the far corner of the housing, the way you'd push it out of the way mid-job. That corner is about 157 mm from the cheek.
+- **Arm knock:** 10 N at the ball, plus 0.5 N·m of twist. The twist is my guess at how much torque the coolant hose joints pass on before they slip, so a stiffer hose would load the post more.
+- **Arm weight:** one hose arm with its tip and alligator clip, about 38 g, plus the small twist from its reach.
+
+Material and setup:
+- PETG at the print settings in the files: posts at 4 walls and 60% infill, tower at 3 walls and 25% infill, both printed standing up.
+- The solver weakens printed PETG across the layers. For the 10-year loads it allows for creep at room temperature, which leaves about 27% of the short-term strength.
+- Posts are held by their M3 screw and the base socket. The tower is held by its two M3 screws and rests on the deck.
+
+What it found:
+- **Hose post:** the weak spot is the 7 mm neck just under the ball, where layers pull apart. A hand check agrees: about 0.56 N·m on a 7 mm neck is roughly 17 MPa of bending stress, which is right around what PETG layers hold.
+- **Tilt hinge:** the weak spot is the plastic around the 3.4 mm pivot hole in the tower cheek, not the cheek as a whole. The housing's weight twists the screw in the hole, and the hole wall takes it. A hand check puts the bending stress across the whole cheek under 1 MPa, but the pressure on the hole edge at about 4 MPa from weight alone and about 35 MPa under the push.
+- **Hinge friction (hand calculation):** finger-tight on the knob (about 0.3 N·m) gives the M3 screw roughly 500 N of clamp. With PETG on PETG that is about 2 N·m of friction, against about 0.05 N·m needed to hold the tilt. PETG creep will relax that clamp over time, so it may need a tighten now and then.
+
+Fixes I tried on a copy of the design (not applied):
+- Neck at 9 mm, the largest the ball allows: knock factor rises to about 1.6. Still short of 2. Printing the posts on their side, so the layers run along the neck, or ordering them in SLS nylon (the files already allow it) should clear it.
+- Tower at 6 walls and 100% infill: weight factor rises to about 3.2, push to about 1.1. Better, but a hard push could still crack it. A second support on the far side of the housing, or a metal pin through a thicker boss, would fix it properly.
+
+Limits: the simulation leaves out screws, heat, impact and repeated loads, and it assumes the screw fills its hole. The test files are in [`analysis/stress/`](analysis/stress/).
+
 ### Not done yet
 
-- No stress test of the hose posts or the tilt hinge.
-- No heat test. The iron stays in its own stand, but I haven't checked how close the hot tip gets to the PETG arms in use.
+- The fixes above aren't in the design yet.
+- No heat test. The iron stays in its own stand, but I haven't checked how close the hot tip gets to the PETG arms in use, and PETG softens around 80 °C.
+- No physical load test of a printed post or hinge.
 - The wiring hasn't been reviewed by anyone qualified yet.
 
 ## Print list
@@ -123,6 +157,7 @@ The fuse matters because a PC power supply can push a lot of current into a shor
 cad/       STEP of the full assembly
 stl/       one STL per printed part, plus 3MF print plates
 images/    renders and analysis pictures
+analysis/  stress test setups (loads, clamps, targets)
 source/    the parametric design source (plain-text CAD, one file per part)
 BOM.md     bill of materials
 ```

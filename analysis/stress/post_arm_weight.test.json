@@ -1,0 +1,55 @@
+{
+ "title": "Post: arm weight",
+ "format": "5.163",
+ "target": 2,
+ "body": "posts[0]",
+ "inputs": [
+  "arm_a.mass + tip_a.mass + clip_a.mass"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1eygzjh2166136261;axis=z;parts=2w0xw,1,0 378zx,1,0 3tqqc,4,1 5xsr7,1,0 6vv6s,4,0 8guwv,1,0 bkp4i,3,0 cgrdi,1,0 dog32,4,0 dx5he,1,0 hi7ar,1,0 hw18t,1,0 ojxsz,1,1 p3bfp,1,0 rxc79,1,0 tsl9i,1,0 tzg6n,1,0 wz857,1,0;3tqqc:contact=-9,9,-5.3,9 -9,9,-9,5.2 -12,35.2,35.2,35.2;ojxsz:contact=-9,9,-9,9 -9,9,-9,9 -12,35.2,-12,0;ojxsz:material=PETG;arm_a.mass + tip_a.mass + clip_a.mass @ arm_a.mass:g1:14.90686 tip_a.mass:g1:3.393155 clip_a.mass:g1:14.12213 @ arm_a.mass+tip_a.mass+clip_a.mass=32.42214;3tqqc:layout=16800,54.6,87.5,-53.6,90.7,18,18,47.2;6vv6s:layout=1350,39.5,90,-48.4,119.2,18,18,47.2;dog32:layout=1730,29.1,90.1,-48.5,97.1,18,18,47.2;making=9vsce5;weighed=1kogzyc,1o5yncp 1g6xcd4,93zxmd r1bbay,1o5yncp;#=bqf1nn",
+  "touches": "0=1;0:ojxsz=1;1=1;1:ojxsz=1;2=1;2:ojxsz=1;3=0",
+  "strength": "formed=",
+  "answer": "source=d1eygzjh2166136261;axis=z;solid=3868585916;strength=1646944935;up=[0,0,1];asked=1337445049;seconds=6"
+ },
+ "partBox": [
+  [-9,-9,-12],
+  [9,9,35.24]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "clamps": [
+  {
+   "name": "Screw",
+   "faces": [
+    "screw_pilot hole [0,0,1] from [-1.35,-1.35,-12] to [1.35,1.35,0] 0t7z-lpm3-314-@k30i"
+   ]
+  },
+  {
+   "name": "Socket",
+   "faces": [
+    "post convex [0,0,-1] from [-6,-6,-11.4] to [6,6,0] 0t7z-am7g-298-az3x-7h0s-@dmhh"
+   ]
+  },
+  {
+   "name": "Base top",
+   "faces": [
+    "post flat [0,0,-1] from [-9,-9,0] to [9,9,0] 0t7z-bt4j-44-ty4e-@2i8m"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Arm and clip",
+   "faces": [
+    "post curved [0,0,0.11] from [-5.49,-5.5,25.5] to [5.5,5.49,35.24] 0t7z-lpm3-278-@hdhe"
+   ],
+   "force": [0,0,"-0.37 N"],
+   "torque": [0,"30 N·mm",0],
+   "supports": false
+  }
+ ]
+}
