@@ -8,7 +8,7 @@ part "Hose post" {
 
   // rough: 1/4 inch coolant hose balls are about 11 mm. Measure one segment's ball with calipers, or print the fit gauge first
   param ball_d = 11 mm in 9..14 mm "Ball diameter (match your hose)"
-  param neck_d = 7 mm in 5..9 mm "Neck diameter"
+  param neck_d = 9 mm in 5..9 mm "Neck diameter"
   param body_d = 18 mm in 14..24 mm "Post diameter"
   param body_h = 18 mm in 8..40 mm "Post height"
   param spigot_d = 12 mm in 8..14 mm "Spigot diameter"
@@ -31,5 +31,8 @@ part "Hose post" {
 
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame ball = place(origin: [0, 0, ball_c], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, -spigot_len], z: [0, 0, -1], x: [1, 0, 0])
+  // why: the stress test showed layers pulling apart at the neck when printed standing up, so it prints on its side on this flat, with the layers running along the neck
+  sketch flat_plan on xz { slab = rect(2 mm, body_h, center: [-body_d / 2 - 0.2 mm, body_h / 2]) }
+  flat = cut(flat_plan)
+  frame print_bed = place(origin: [-body_d / 2 + 0.8 mm, 0, body_h / 2], z: [-1, 0, 0], x: [0, 0, 1])
 }

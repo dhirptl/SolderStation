@@ -1,7 +1,7 @@
 {
   "title": "Check airflow",
   "about": "How hard your Sunon 92 mm fan pulls fumes through the carbon pad",
-  "show": "model", "format": "4.163",
+  "show": "model", "format": "4.161",
   "headline": "{(flow / (0.75 * (10 * (gap)^2 + pad_area))) as speed} at the joint",
   "note": "Estimate from Sunon's fan figures and a typical carbon pad. Fume pull should be at least 0.25 m/s.",
   "look": [-0.55, -1, 0.45],

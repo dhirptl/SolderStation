@@ -6,14 +6,14 @@
  "inputs": [],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d1eygzjh2166136261;axis=z;parts=2w0xw,1,0 378zx,1,0 3tqqc,4,1 5xsr7,1,0 6vv6s,4,0 8guwv,1,0 bkp4i,3,0 cgrdi,1,0 dog32,4,0 dx5he,1,0 hi7ar,1,0 hw18t,1,0 ojxsz,1,1 p3bfp,1,0 rxc79,1,0 tsl9i,1,0 tzg6n,1,0 wz857,1,0;3tqqc:contact=-9,9,-5.3,9 -9,9,-9,5.2 -12,35.2,35.2,35.2;ojxsz:contact=-9,9,-9,9 -9,9,-9,9 -12,35.2,-12,0;ojxsz:material=PETG;#=1gh9vfy",
+  "loads": "source=d3ve42u2166136261;axis=z;parts=2w0xw,1,0 378zx,1,0 3tqqc,4,1 5xsr7,1,0 6vv6s,4,0 8guwv,1,0 bkp4i,3,0 cgrdi,1,0 dog32,4,0 dx5he,1,0 hi7ar,1,0 hw18t,1,0 ojxsz,1,1 p3bfp,1,0 rxc79,1,0 tsl9i,1,0 tzg6n,1,0 wz857,1,0 xbi9b,1,0;3tqqc:contact=-9,9,-5.25,9 -9,9,-9,5.241 -12,33.154,33.154,33.154;ojxsz:contact=-9,9,-9,9 -9,9,-9,9 -12,33.154,-12,0;ojxsz:material=PETG;#=1frx7s5",
   "touches": "0=1;0:ojxsz=1;1=1;1:ojxsz=1;2=1;2:ojxsz=1;3=0",
   "strength": "formed=",
-  "answer": "source=d1eygzjh2166136261;axis=z;solid=3868585916;strength=292862538;up=[0,0,1];asked=690112954;seconds=4"
+  "answer": "source=d3ve42u2166136261;axis=z;solid=739980828;strength=652975402;up=[0,0,1];asked=2884078084;seconds=11"
  },
  "partBox": [
   [-9,-9,-12],
-  [9,9,35.24]
+  [9,9,33.16]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -28,13 +28,13 @@
   {
    "name": "Socket",
    "faces": [
-    "post convex [0,0,-1] from [-6,-6,-11.4] to [6,6,0] 0t7z-am7g-298-az3x-7h0s-@dmhh"
+    "post convex [0,0,-1] from [-6,-6,-11.4] to [6,6,0] 0t7z-am7g-298-az3x-qmfm-@dmhh"
    ]
   },
   {
    "name": "Base top",
    "faces": [
-    "post flat [0,0,-1] from [-9,-9,0] to [9,9,0] 0t7z-bt4j-44-ty4e-@2i8m"
+    "post flat [0,0,-1] from [-8.2,-8.99,0] to [9,8.99,0] 0t7z-10xk-44-ty4e-@2i8m"
    ],
    "rests": true
   }
@@ -43,7 +43,7 @@
   {
    "name": "Hand on arm",
    "faces": [
-    "post curved [0,0,0.11] from [-5.49,-5.5,25.5] to [5.5,5.49,35.24] 0t7z-lpm3-278-@hdhe"
+    "post curved [0,0,0.21] from [-5.5,-5.49,24.5] to [5.49,5.5,33.16] 0t7z-lpm3-247-@hdhe"
    ],
    "force": ["10 N",0,0],
    "torque": [0,"500 N·mm",0],

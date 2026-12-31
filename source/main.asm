@@ -15,6 +15,7 @@ assembly "Soldering station" {
   use axle = part("spool_axle.part")
   use spool = part("solder_spool.part")
   use gauge = part("fit_gauge.part")
+  use support = part("hinge_support.part")
 
   // The weighted base and everything bolted to it
   joint lid_on = fixed(base.origin, lid.origin, same_way: true)
@@ -26,6 +27,8 @@ assembly "Soldering station" {
   joint axle_in = fixed(stand.origin, axle.origin, same_way: true)
   joint spool_on = fixed(axle.origin, spool.origin, same_way: true)
   joint gauge_by = fixed(base.origin, gauge.origin, same_way: true)
+  // The far side of the housing turns on a plain pivot in this second cheek
+  joint support_on = fixed(base.deck, support.origin, same_way: true)
 
   // The fume extractor tilts face-down on one friction hinge in the tower
   // why: tilting face-up would swing its bottom into the solder spool

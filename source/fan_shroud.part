@@ -39,6 +39,12 @@ part "Fan shroud" {
   boss_rim = chamfer(edges(boss.end, boss.sides), 1 mm)
   frame pivot_drill = place(origin: [size / 2 + 4 mm, pivot_y, cz], z: [1, 0, 0], x: [0, 1, 0])
   pivot_hole = hole(pivot_drill, at: [0, 0], d: 3.4 mm, depth: 17.5 mm)
+  // The far side turns on a plain pivot in the hinge support: an M3 screw threads in here
+  sketch left_boss_plan on yz(-size / 2 - 4 mm) { left_boss = circle(d: 26 mm, center: [pivot_y, cz]) }
+  left_boss = extrude(left_boss_plan, 4 mm)
+  left_rim = chamfer(edges(left_boss.start, left_boss.sides), 1 mm)
+  frame left_drill = place(origin: [-size / 2 - 4 mm, pivot_y, cz], z: [-1, 0, 0], x: [0, 1, 0])
+  left_pilot = hole(left_drill, at: [0, 0], d: 2.7 mm, depth: 12 mm)
   sketch nut_plan on body.start { nut = rect(2.8 mm, 6 mm, center: [-67 mm, cz]) }
   nut_slot = cut(nut_plan, depth: back_y - pivot_y + 4.8 mm)
 

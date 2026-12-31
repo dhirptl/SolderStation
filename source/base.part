@@ -18,6 +18,7 @@ part "Weighted base" {
   // why: a side clip has to come in nearly level, so its post sits about 8 cm out from the edge it grips
   let post_at = [[-90 mm, 15 mm], [-40 mm, -62 mm], [85 mm, -60 mm], [25 mm, -68 mm]]
   let tower_screws = [[84.5 mm, 42.5 mm], [101.5 mm, 42.5 mm]]
+  let support_screws = [[-94 mm, 46 mm], [-94 mm, 62 mm]]
   let spool_screws = [[59 mm, -6 mm], [101 mm, -6 mm]]
   let lid_screws = [[-100 mm, -68 mm], [100 mm, -68 mm], [-100 mm, 68 mm], [100 mm, 68 mm], [-36 mm, 0], [36 mm, 0]]
 
@@ -47,6 +48,7 @@ part "Weighted base" {
   sketch screw_boss_plan on xy(height - skin - 6 mm) {
     tower_bosses = repeat(circle(d: 13 mm), at: tower_screws)
     spool_bosses = repeat(circle(d: 13 mm), at: spool_screws)
+    support_bosses = repeat(circle(d: 13 mm), at: support_screws)
   }
   screw_bosses = extrude(screw_boss_plan, 6.5 mm)
 
@@ -55,6 +57,11 @@ part "Weighted base" {
   post_screws = hole(block.top, at: post_at, d: 3.4 mm, depth: 17 mm)
   tower_holes = hole(block.top, at: tower_screws, d: 3.4 mm, depth: skin + 7 mm)
   spool_holes = hole(block.top, at: spool_screws, d: 3.4 mm, depth: skin + 7 mm)
+  support_holes = hole(block.top, at: support_screws, d: 3.4 mm, depth: skin + 7 mm)
+
+  // His name across the front
+  sketch name_plan on block.front { name = text("DhirPatel", height: 11 mm, font: sans, at: [0, height / 2], align: center) }
+  name = cut(name_plan, depth: 0.8 mm)
 
   // M3 screws hold the bottom lid on after the ballast goes in
   frame lid_face = place(origin: [0, 0, lid_t], z: [0, 0, -1], x: [1, 0, 0])

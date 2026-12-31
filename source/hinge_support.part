@@ -1,0 +1,29 @@
+partdown 3
+part "Hinge support" {
+  material "PETG"
+  color "#24555c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+
+  let pivot = [55 mm, 95 mm]
+
+  // why: the stress test showed the housing hanging off one cheek cracks the tower under a hand push, so this second cheek carries the far side
+  sketch cheek_plan on yz(-90 mm) { outline = rect(34 mm, pivot[1], center: [pivot[0], pivot[1] / 2]) + circle(d: 34 mm, center: pivot) }
+  cheek = extrude(cheek_plan, 12 mm)
+  // A foot on the outside, so nothing reaches under the housing as it tilts
+  sketch foot_plan on xy { outline = rect(24 mm, 32 mm, center: [-90 mm, 54 mm], corner: [4 mm, 0, 0, 4 mm]) }
+  foot = extrude(foot_plan, 14 mm)
+  cheek_edge = fillet(edges(cheek.end, cheek.sides), 2 mm)
+
+  // Two M3 screws come up through the base into these, like the tower's
+  frame underside = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  pilots = hole(underside, at: [[-94 mm, -46 mm], [-94 mm, -62 mm]], d: 2.7 mm, depth: 13 mm)
+
+  // why: a plain bearing; an M3 x 20 screw goes through here and threads into the housing, turning with it, so the friction stays in the tower's knob
+  frame pivot_drill = place(origin: [-90 mm, pivot[0], pivot[1]], z: [-1, 0, 0], x: [0, 1, 0])
+  pivot_hole = hole(pivot_drill, at: [0, 0], d: 3.4 mm, depth: 12.5 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: printed lying on its inner face, so the layers run along the cheek and the screw bears across them, not between them
+  frame print_bed = place(origin: [-78 mm, pivot[0], 50 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

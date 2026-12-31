@@ -22,7 +22,7 @@ Prices are in CAD, as listed on AliExpress on Dec 28, 2026, before tax. They cha
 | Screw | Qty | Used for |
 |---|---|---|
 | M3 × 30 + M3 nut | 5 | 4 for the fan, 1 for the tilt hinge |
-| M3 × 20 | 8 | Hose posts, control tower and spool stand, from under the base |
+| M3 × 20 | 11 | Hose posts, control tower, spool stand and hinge support from under the base, plus 1 for the far-side pivot |
 | M3 × 8 | 4 | Rear fan guard |
 | M3 × 10 countersunk | 10 | 4 for the front grille, 6 for the base lid |
 
