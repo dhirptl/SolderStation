@@ -59,8 +59,8 @@ part "Weighted base" {
   spool_holes = hole(block.top, at: spool_screws, d: 3.4 mm, depth: skin + 7 mm)
   support_holes = hole(block.top, at: support_screws, d: 3.4 mm, depth: skin + 7 mm)
 
-  // His name across the front
-  sketch name_plan on block.front { name = text("DhirPatel", height: 11 mm, font: sans, at: [0, height / 2], align: center) }
+  // His name across the front, centered; text stands on its baseline, so it drops by half its height
+  sketch name_plan on block.front { name = text("DhirPatel", height: 11 mm, font: sans, at: [0, height / 2 - 5.5 mm], align: center) }
   name = cut(name_plan, depth: 0.8 mm)
 
   // M3 screws hold the bottom lid on after the ballast goes in
